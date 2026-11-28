@@ -1,0 +1,35 @@
+name: Solicitar suporte a um jogo novo
+description: Peça para adicionar um jogo ao Zerômetro enviando o relatório gerado pelo app.
+title: "[Novo Jogo] "
+labels: ["novo-jogo"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Nome do jogo
+      placeholder: Ex.: Elden Ring, Hollow Knight...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plataforma
+      options:
+        - Steam
+        - Epic Games
+        - GOG
+        - Outra / Emulador
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Relatório do Zerômetro (.zip)
+      description: Arraste aqui o arquivo `Zerometro-relatorio-*.zip` gerado na sua Área de Trabalho pelo botão **Gerar relatório** do app.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Observações adicionais
+      description: DLCs importantes, onde o save fica no PC ou qualquer detalhe útil.

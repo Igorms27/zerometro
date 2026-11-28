@@ -1,0 +1,26 @@
+name: Reportar um erro (Bug)
+description: Informe um problema encontrado no Zerômetro.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versão do Zerômetro
+      placeholder: Ex.: 0.5.1
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o erro e o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Abri o Zerômetro
+        2. Cliquei em...

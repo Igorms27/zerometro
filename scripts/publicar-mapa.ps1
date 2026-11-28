@@ -1,9 +1,10 @@
 ﻿# Publica o mapa de jogos por conquistas (app\games.json) para os apps dos amigos, sem exe novo.
 # Os apps baixam o arquivo da etiqueta "mapa" no GitHub; este script só move a etiqueta depois de validar.
 # Antes: aumente "rev" em app\games.json, faça commit e envie para o main.
-# Uso: powershell -ExecutionPolicy Bypass -File publicar-mapa.ps1
+# Uso: powershell -ExecutionPolicy Bypass -File scripts\publicar-mapa.ps1
 $ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
+Set-Location $root
 
 $ErrorActionPreference = "Continue"
 $pendente = git status --porcelain
