@@ -1,6 +1,6 @@
 [project]
 name = "zerometro"
-version = "0.5.1"
+version = "0.5.2"
 description = "App desktop para Windows que lê saves e conquistas para calcular quanto falta para zerar seus jogos."
 readme = "README.md"
 license = { file = "LICENSE" }

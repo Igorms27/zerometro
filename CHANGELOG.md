@@ -7,8 +7,11 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ## [Não lançado]
 
+## [0.5.2] - 2026-11-28
+
 ### Adicionado
-- Estrutura padronizada de repositório (`scripts/`, `docs/`, `pyproject.toml`, `LICENSE`, `CHANGELOG.md` e templates do GitHub).
+- Leitor de save direto para **Stray** (12 capítulos, progresso por objetivo e tempo de jogo).
+- Estrutura padronizada de repositório (`scripts/`, `docs/`, `pyproject.toml`, `LICENSE`, `CHANGELOG.md`, templates do GitHub e lint com Ruff no CI).
 
 ## [0.5.1] - 2026-11-28
 

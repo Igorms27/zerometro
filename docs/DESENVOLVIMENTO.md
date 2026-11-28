@@ -5,7 +5,7 @@ Guia técnico para entender a arquitetura do projeto, rodar os testes localmente
 ## Estrutura do código
 
 - [`app/main.py`](../app/main.py): servidor HTTP local (`127.0.0.1`) com token por sessão + abertura da janela do Edge em modo app. Encerra automaticamente quando a janela fecha.
-- [`app/readers/`](../app/readers/): um módulo por jogo. Tenta ler o save primeiro (`witcher3.py`, `botw.py`, `horizon_fw.py`, `talos2.py`, `rv_there_yet.py`); se não houver leitor de save, usa as conquistas da Steam (`by_achievements.py` com o leitor genérico em `steam.py`).
+- [`app/readers/`](../app/readers/): um módulo por jogo. Tenta ler o save primeiro (`witcher3.py`, `botw.py`, `horizon_fw.py`, `talos2.py`, `rv_there_yet.py`, `stray.py`); se não houver leitor de save, usa as conquistas da Steam (`by_achievements.py` com o leitor genérico em `steam.py`).
 - [`app/games.json`](../app/games.json): mapa de jogos calculados por conquistas da Steam (validado por `readers/gamedata.py`).
 - [`app/report.py`](../app/report.py): gera o relatório `.zip` na Área de Trabalho (saves + conquistas anonimizados).
 - [`app/updater.py`](../app/updater.py): autoatualizador com verificação SHA-256 e rollback automático em caso de falha na inicialização.

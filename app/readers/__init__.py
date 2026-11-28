@@ -5,9 +5,9 @@ Para um jogo cujo save existe mas não pôde ser lido, scan() devolve {id, name,
 """
 import logging
 
-from . import base, botw, by_achievements, covers, horizon_fw, rv_there_yet, talos2, witcher3
+from . import base, botw, by_achievements, covers, horizon_fw, rv_there_yet, stray, talos2, witcher3
 
-SAVE_READERS = [witcher3, botw, horizon_fw, talos2, rv_there_yet]
+SAVE_READERS = [witcher3, botw, horizon_fw, talos2, rv_there_yet, stray]
 _cache = {}
 log = logging.getLogger("zerometro")
 

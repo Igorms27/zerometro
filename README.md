@@ -30,6 +30,7 @@ O **Zerômetro** é um aplicativo leve para Windows que lê os saves diretamente
 | **Horizon Forbidden West** | História principal e *Burning Shores* |
 | **The Talos Principle 2** | História principal, área por área |
 | **RV There Yet?** | *Mabutts Valley*, *Mt. Yurbuttsk* e *St. Büttin Bay* |
+| **Stray** | História principal, capítulo por capítulo (12 capítulos) |
 
 ### Leitura por conquistas (Steam)
 
