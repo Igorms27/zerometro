@@ -1,11 +1,12 @@
 ﻿# Publica uma versão nova no GitHub. Os apps dos amigos baixam sozinhos na próxima vez que abrirem.
 # Antes: suba APP_VERSION em app\main.py (ex.: 0.3.0 -> 0.3.1).
-# Uso: powershell -ExecutionPolicy Bypass -File publicar.ps1 "o que mudou"
-#  ou: powershell -ExecutionPolicy Bypass -File publicar.ps1 -ArquivoNotas notas.md   (texto em UTF-8, aspas e acentos preservados)
+# Uso: powershell -ExecutionPolicy Bypass -File scripts\publicar.ps1 "o que mudou"
+#  ou: powershell -ExecutionPolicy Bypass -File scripts\publicar.ps1 -ArquivoNotas notas.md   (texto em UTF-8, aspas e acentos preservados)
 # Este arquivo deve ficar salvo em UTF-8 com BOM, senão o PowerShell 5 lê os acentos errado.
 param([string]$notas = "Versão nova do Zerômetro", [string]$ArquivoNotas = "")
 $ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
+Set-Location $root
 
 $gh = (Get-Command gh -ErrorAction SilentlyContinue).Source
 if (-not $gh) { $gh = "$env:ProgramFiles\GitHub CLI\gh.exe" }
@@ -31,7 +32,7 @@ $ErrorActionPreference = "Stop"
 if ($pendente) { throw "Tem mudança não salva no git. Faça commit (e envie) antes de publicar." }
 if ($aqui -ne $la) { throw "A pasta não está igual ao GitHub (origin/main). Envie ou atualize antes de publicar." }
 
-& powershell -ExecutionPolicy Bypass -File build.ps1
+& powershell -ExecutionPolicy Bypass -File "$PSScriptRoot\build.ps1"
 if ($LASTEXITCODE) { throw "build falhou" }
 
 $exe = "dist\Zerometro.exe"
@@ -41,10 +42,10 @@ $t = Start-Process -FilePath $exe -ArgumentList "--autoteste" -Wait -PassThru
 if ($t.ExitCode -ne 0) { throw "O exe gerado falhou no autoteste (código $($t.ExitCode)). Não publiquei." }
 $sha = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
 $json = @{ version = $ver; sha256 = $sha } | ConvertTo-Json -Compress
-[IO.File]::WriteAllText("$PSScriptRoot\dist\version.json", $json)
+[IO.File]::WriteAllText("$root\dist\version.json", $json)
 
 # As notas vão por arquivo UTF-8 (sem BOM): passar como argumento perde aspas e acentos.
-$arqNotas = "$PSScriptRoot\dist\notas.md"
+$arqNotas = "$root\dist\notas.md"
 if ($ArquivoNotas) { $notas = [IO.File]::ReadAllText((Resolve-Path $ArquivoNotas).Path, [Text.Encoding]::UTF8) }
 [IO.File]::WriteAllText($arqNotas, $notas, (New-Object Text.UTF8Encoding($false)))
 

@@ -1,0 +1,21 @@
+[project]
+name = "zerometro"
+version = "0.5.1"
+description = "App desktop para Windows que lê saves e conquistas para calcular quanto falta para zerar seus jogos."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["app"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
