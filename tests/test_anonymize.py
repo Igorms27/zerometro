@@ -7,7 +7,6 @@ import pytest
 
 import anonymize
 import report
-from readers import steam
 
 HOME = r"C:\Users\MariaSilva"
 ID64 = "76561198012345678"

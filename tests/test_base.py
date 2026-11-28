@@ -1,6 +1,5 @@
 """Helpers comuns dos leitores (readers/base.py)."""
 import os
-import time
 import types
 
 from readers import base

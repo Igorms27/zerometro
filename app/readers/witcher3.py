@@ -125,7 +125,7 @@ def analyze(raw_save):
     if len(facts) < 50:
         raise ValueError("no_facts")
     by_code, story, now = {}, {}, 0.0
-    for name, (v, t) in facts.items():
+    for name, (_v, t) in facts.items():
         if t < 1e7 and NOW_RE.match(name):
             now = max(now, t)
         m = CODE_RE.match(name)

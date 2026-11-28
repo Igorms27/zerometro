@@ -52,7 +52,7 @@ def analyze(metas, ach):
         if m["key"]:
             best[m["key"]] = max(best.get(m["key"], 0), m["cp"])
     contents, last = [], {}
-    for key, name, n, hours, prefix, credits in MAPS:
+    for key, _name, n, hours, prefix, credits in MAPS:
         cp = best.get(key, 0)
         for a, v in ach.items():
             mm = re.match(re.escape(prefix) + r"(\d+)$", a)

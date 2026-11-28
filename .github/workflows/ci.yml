@@ -24,6 +24,8 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - name: Instalar dependencias de teste
         run: python -m pip install -r requirements-dev.txt
+      - name: Verificar lint (Ruff)
+        run: python -m ruff check app tests
       - name: Validar app/games.json
         run: python -c "import json,sys; sys.path.insert(0,'app'); from readers import gamedata as g; d=json.load(open('app/games.json',encoding='utf-8-sig')); ok=g.validate(d); n=len(d.get('games',{})); print('%d de %d jogos validos, rev %s' % (len(ok), n, d.get('rev'))); sys.exit(0 if ok and len(ok)==n else 1)"
       - name: Rodar os testes
